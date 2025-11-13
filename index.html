@@ -1,0 +1,75 @@
+import { useState } from 'react';
+
+export default function StonePaperScissors() {
+  const choices = ['Stone', 'Paper', 'Scissors'];
+  const [userChoice, setUserChoice] = useState('');
+  const [computerChoice, setComputerChoice] = useState('');
+  const [result, setResult] = useState('Make your move!');
+  const [score, setScore] = useState({ user: 0, computer: 0, tie: 0 });
+
+  const play = (userPick) => {
+    const computerPick = choices[Math.floor(Math.random() * choices.length)];
+    setUserChoice(userPick);
+    setComputerChoice(computerPick);
+
+    if (userPick === computerPick) {
+      setResult("It's a Tie 🤝");
+      setScore({ ...score, tie: score.tie + 1 });
+    } else if (
+      (userPick === 'Stone' && computerPick === 'Scissors') ||
+      (userPick === 'Paper' && computerPick === 'Stone') ||
+      (userPick === 'Scissors' && computerPick === 'Paper')
+    ) {
+      setResult('You Win! 🎉');
+      setScore({ ...score, user: score.user + 1 });
+    } else {
+      setResult('You Lose 😢');
+      setScore({ ...score, computer: score.computer + 1 });
+    }
+  };
+
+  const resetGame = () => {
+    setUserChoice('');
+    setComputerChoice('');
+    setResult('Make your move!');
+    setScore({ user: 0, computer: 0, tie: 0 });
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-900 to-slate-800 flex flex-col items-center justify-center text-white p-6">
+      <h1 className="text-3xl font-bold mb-4">Stone 🪨 Paper 📄 Scissors ✂️</h1>
+
+      <div className="flex gap-4 mb-6">
+        {choices.map((choice) => (
+          <button
+            key={choice}
+            onClick={() => play(choice)}
+            className="bg-slate-700 hover:bg-slate-600 px-6 py-3 rounded-2xl font-semibold transition"
+          >
+            {choice}
+          </button>
+        ))}
+      </div>
+
+      <div className="text-center mb-6">
+        <p className="text-lg">You chose: <span className="font-bold">{userChoice || '-'}</span></p>
+        <p className="text-lg">Computer chose: <span className="font-bold">{computerChoice || '-'}</span></p>
+        <h2 className="text-2xl mt-4 font-bold">{result}</h2>
+      </div>
+
+      <div className="bg-slate-700 rounded-2xl p-4 w-64 text-center">
+        <h3 className="text-xl font-semibold mb-2">Scoreboard</h3>
+        <p>You: {score.user}</p>
+        <p>Computer: {score.computer}</p>
+        <p>Ties: {score.tie}</p>
+      </div>
+
+      <button
+        onClick={resetGame}
+        className="mt-6 bg-red-500 hover:bg-red-600 px-6 py-2 rounded-2xl font-semibold transition"
+      >
+        Reset
+      </button>
+    </div>
+  );
+}
